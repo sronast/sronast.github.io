@@ -89,7 +89,8 @@ News item with `type: talk`. Add to `cv.yml` only if the user asks.
    - `thumbnail`, optional `figure_caption` (one sentence describing the figure)
    - `selected: true` to show it on the home page (first-author and top-venue papers)
    - `tags`: any of `first-author`, `vlm`, `data-efficient` (active learning, domain adaptation,
-     weak supervision), `medical`, `vision`. These drive the filter buttons on the Publications page.
+     weak supervision), `medical`, `vision`. All but `first-author` drive the filter buttons on the
+     Publications page (there is no "First author" button; keep the tag anyway for the record).
    - `links`: any of `paper`, `pdf`, `arxiv`, `code`, `scholar`. Omit unknown ones; never leave an empty key.
    - `tldr` (1–2 sentences), `highlights` (3 short items, each starting with a bolded key number or phrase),
      `abstract` (verbatim from the paper), `bibtex` (official if the venue provides one)

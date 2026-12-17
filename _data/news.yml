@@ -1,0 +1,115 @@
+# ---------------------------------------------------------------------------
+# News feed. Add a new item ANYWHERE in this list — the site sorts by date,
+# newest first, on both the home page and the News page.
+#
+#   - date: 2026-01-15          # YYYY-MM-DD (day is not shown; month + year are)
+#     type: paper               # optional: paper | award | milestone | service | talk
+#     text: Markdown text, links like [this](https://example.com) work.
+#     precision: year           # optional: show only the year (when the month isn't known)
+# ---------------------------------------------------------------------------
+
+- date: 2026-12-15
+  type: paper
+  text: >-
+    First-author paper [An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates](https://github.com/sronast/vmr_wacv)
+    accepted to **WACV 2027**.
+
+- date: 2026-06-01
+  precision: year
+  type: award
+  text: Received the **Outstanding Teaching Assistant Award** from FSU.
+
+- date: 2026-03-01
+  precision: year
+  type: service
+  text: Serving as a reviewer for **AAAI 2026, CVPR 2026, ECCV 2026, AAAI 2027, WACV 2027, and ICLR 2027**.
+
+- date: 2025-09-01
+  precision: year
+  type: award
+  text: Received the **Naaman Franklin Faile Jr. Graduate Fellowship** and the **Outstanding Research Assistant Award** from FSU.
+
+- date: 2026-03-18
+  type: paper
+  text: >-
+    First-author paper on [source-free domain adaptation for predicting adherence to cognitive training](/publications/jmir-aging-2026-sfda/)
+    among older adults published in **JMIR Aging**.
+
+- date: 2025-08-20
+  type: paper
+  text: >-
+    Paper [MediVLM: A Vision Language Model for Radiology Report Generation from Medical Images](/publications/medivlm-emnlp-2025/)
+    accepted to **EMNLP 2025 (Findings)**.
+
+- date: 2025-06-01
+  type: service
+  text: Serving as a reviewer for **NeurIPS 2025**.
+
+- date: 2025-05-02
+  type: milestone
+  text: Received my **M.S. in Computer Science** from Florida State University and began my **Ph.D.**
+
+- date: 2024-12-10
+  type: award
+  text: >-
+    Received a **travel grant** from FSU to attend and present at
+    [NeurIPS 2024](https://neurips.cc/Conferences/2024) in Vancouver.
+
+- date: 2024-09-25
+  type: paper
+  text: >-
+    First-author paper [Empowering Active Learning for 3D Molecular Graphs with Geometric Graph Isomorphism](/publications/al-3d-molecular-graphs-neurips-2024/)
+    accepted to **NeurIPS 2024**.
+
+- date: 2024-09-16
+  type: paper
+  text: >-
+    Paper on [predicting adherence to cognitive training with domain adaptation and deep learning](/publications/jmir-aging-2024-adherence/)
+    published in **JMIR Aging**.
+
+- date: 2023-04-15
+  type: paper
+  text: >-
+    Paper [Why is the winner the best?](/publications/why-is-the-winner-the-best-cvpr-2023/), a multi-center study of
+    80 biomedical image analysis competitions, accepted to **CVPR 2023**.
+
+- date: 2023-02-15
+  type: paper
+  text: >-
+    First-author paper [A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation](/publications/federated-surgical-segmentation-demi-2023/)
+    accepted at the **DEMI workshop, MICCAI 2023**.
+
+- date: 2023-01-09
+  type: milestone
+  text: >-
+    Started graduate school in Computer Science at [Florida State University](https://www.fsu.edu/), advised by
+    [Prof. Shayok Chakraborty](https://shayokch.com/).
+
+- date: 2022-10-15
+  type: paper
+  text: >-
+    First-author paper [Histogram of Oriented Gradients Meet Deep Learning](/publications/hog-multitask-segmentation-media-2023/)
+    accepted to the **Medical Image Analysis** journal.
+
+- date: 2021-10-15
+  type: award
+  text: >-
+    Won **first place** in the [FetReg 2021](https://www.synapse.org/Synapse:syn25313156/wiki/609152)
+    placental vessel segmentation challenge (EndoVis) at [MICCAI 2021](https://miccai2021.org/en/).
+
+- date: 2021-07-01
+  type: award
+  text: >-
+    Awarded a full scholarship to attend the **PRAIRIE / MIAI Artificial Intelligence Summer School (PAISS) 2021**.
+
+- date: 2021-04-20
+  type: paper
+  text: >-
+    First-author paper [GAN-Based Two-Step Pipeline for Real-World Image Super-Resolution](/publications/real-world-sr-ictis-2021/)
+    accepted at **ICTIS 2021**.
+
+- date: 2021-04-14
+  type: milestone
+  text: >-
+    Graduated with a **Bachelor's in Computer Engineering** from Tribhuvan University, IOE, Pulchowk Campus,
+    and joined NAAMII as a Computer Vision Researcher.

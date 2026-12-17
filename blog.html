@@ -1,0 +1,46 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+body_class: blog
+description: Notes, paper walkthroughs, and guides on machine learning research by Ronast Subedi.
+---
+<div class="blog-wrap">
+  <header class="blog-header">
+    <h1>Blog</h1>
+    <p class="blog-tagline">Notes, paper walkthroughs, and guides on machine learning research.</p>
+  </header>
+
+  {%- assign all_tags = "" | split: "" -%}
+  {%- for post in site.posts -%}{%- assign all_tags = all_tags | concat: post.tags -%}{%- endfor -%}
+  {%- assign tag_names = all_tags | uniq | sort -%}
+  {%- if tag_names.size > 0 -%}
+  <div class="blog-tags" role="group" aria-label="Filter posts by tag">
+    <button class="blog-tag-filter active" data-tag="">All <span>{{ site.posts.size }}</span></button>
+    {%- for t in tag_names -%}
+      {%- assign n = 0 -%}{%- for x in all_tags -%}{%- if x == t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      <button class="blog-tag-filter" data-tag="{{ t | slugify }}">{{ t }} <span>{{ n }}</span></button>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+
+  {%- if site.posts.size == 0 -%}
+    <p class="blog-empty">No posts yet. Check back soon.</p>
+  {%- else -%}
+  <ul class="post-list">
+    {%- for post in site.posts -%}
+    <li class="post-item" data-tags="{% for t in post.tags %}{{ t | slugify }} {% endfor %}">
+      <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {%- if post.tags.size > 0 -%}
+      <div class="post-tags">
+        {%- for t in post.tags -%}<a href="{{ '/blog/' | relative_url }}?tag={{ t | slugify }}" data-tag-link="{{ t | slugify }}">{{ t }}</a>{%- endfor -%}
+      </div>
+      {%- endif -%}
+      <p class="post-summary">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace }}</p>
+      <a class="read-more" href="{{ post.url | relative_url }}" aria-label="Read more: {{ post.title | escape }}">Read more &rarr;</a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</div>

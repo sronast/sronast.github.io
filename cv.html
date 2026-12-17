@@ -1,0 +1,73 @@
+---
+layout: page
+title: Curriculum Vitae
+permalink: /cv/
+---
+{% assign cv = site.data.cv %}
+{%- capture me -%}<strong class="me">{{ site.author.name }}</strong>{%- endcapture -%}
+
+<div class="cv-actions">
+  <a class="btn btn-primary btn-lg" href="{{ site.author.cv_pdf | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> Download PDF</a>
+  <a class="btn btn-lg" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope"></i> {{ site.author.email }}</a>
+</div>
+
+<section class="cv-section">
+  <h2>Education</h2>
+  {% for e in cv.education %}
+  <div class="cv-entry">
+    <div class="cv-entry-title">{{ e.title }}</div>
+    <div class="cv-entry-date">{{ e.date }}</div>
+    <div class="cv-entry-org">{{ e.org }}</div>
+    <div class="cv-entry-loc">{{ e.location }}</div>
+    {% if e.note %}<p class="cv-note">{{ e.note }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2>Experience</h2>
+  {% for e in cv.experience %}
+  <div class="cv-entry">
+    <div class="cv-entry-title">{{ e.title }}</div>
+    <div class="cv-entry-date">{{ e.date }}</div>
+    <div class="cv-entry-org">{{ e.org }}</div>
+    <div class="cv-entry-loc">{{ e.location }}</div>
+    {% if e.bullets %}
+    <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2>Publications</h2>
+  {% assign pubs = site.publications | sort: "date" | reverse %}
+  <ol class="cv-pubs">
+    {% for pub in pubs %}
+    <li>
+      <a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>
+      <p class="pub-authors">{{ pub.authors | join: ", " | replace: site.author.name, me }}</p>
+      <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="cv-section">
+  <h2>Skills</h2>
+  <dl class="skills">
+    {% for s in cv.skills %}<dt>{{ s.name }}</dt><dd>{{ s.items }}</dd>{% endfor %}
+  </dl>
+</section>
+
+<section class="cv-section">
+  <h2>Professional Service</h2>
+  <ul class="cv-list">{% for s in cv.service %}<li>{{ s | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+</section>
+
+<section class="cv-section">
+  <h2>Honors &amp; Awards</h2>
+  <ul class="cv-list">{% for h in cv.honors %}<li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+</section>
+
+<p class="footnote">Last updated {{ cv.updated }}.</p>

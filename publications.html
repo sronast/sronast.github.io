@@ -1,0 +1,33 @@
+---
+layout: page
+title: Publications
+subtitle: Research papers, with a detailed write-up for each project. Click a title or "Details" to read more.
+permalink: /publications/
+---
+{% assign pubs = site.publications | sort: "date" | reverse %}
+
+<div class="pub-toolbar">
+  <div class="filters" role="group" aria-label="Filter publications">
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-btn" data-filter="first-author" aria-pressed="false">First author</button>
+    <button class="filter-btn" data-filter="vlm" aria-pressed="false">Vision-Language</button>
+    <button class="filter-btn" data-filter="data-efficient" aria-pressed="false">Active Learning &amp; Adaptation</button>
+    <button class="filter-btn" data-filter="medical" aria-pressed="false">Medical AI</button>
+    <button class="filter-btn" data-filter="vision" aria-pressed="false">Computer Vision</button>
+  </div>
+  <div class="stats">{{ pubs.size }} papers · <a href="{{ site.author.scholar }}" target="_blank" rel="noopener">Google Scholar <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+</div>
+
+{% assign by_year = pubs | group_by: "year" %}
+{% for group in by_year %}
+<section class="pub-year-group">
+  <h2 class="pub-year" id="y{{ group.name }}">{{ group.name }}</h2>
+  <div class="pub-list">
+    {% for pub in group.items %}
+      {% include pub-card.html pub=pub %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<p class="footnote">* equal contribution &nbsp;·&nbsp; † corresponding author &nbsp;·&nbsp; My name is <strong class="me">underlined</strong>.</p>

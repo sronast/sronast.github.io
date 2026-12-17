@@ -1,0 +1,44 @@
+{%- comment -%}
+  One publication entry. Usage: {% include pub-card.html pub=paper compact=true %}
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- capture me -%}<strong class="me">{{ site.author.name }}</strong>{%- endcapture -%}
+{%- assign uid = pub.slug | default: pub.title | slugify -%}
+<article class="pub{% if include.compact %} pub-compact{% endif %}" id="{{ uid }}" data-tags="{{ pub.tags | join: ' ' }}">
+  <a class="pub-thumb" href="{{ pub.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if pub.thumbnail -%}
+      <img src="{{ pub.thumbnail | relative_url }}" alt="" loading="lazy">
+      {%- if pub.venue_short -%}<span class="venue-badge">{{ pub.venue_short }}</span>{%- endif -%}
+    {%- else -%}
+      <span class="pub-thumb-fallback"><i class="fa-regular fa-file-lines"></i>{{ pub.venue_short }}</span>
+    {%- endif -%}
+  </a>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+    <p class="pub-authors">{{ pub.authors | join: ", " | replace: site.author.name, me }}</p>
+    <p class="pub-venue"><em>{{ pub.venue }}</em>, {{ pub.year }}
+      {%- if pub.award %} <span class="award"><i class="fa-solid fa-trophy"></i> {{ pub.award }}</span>{% endif -%}
+    </p>
+    {%- if pub.tldr and include.compact != true -%}<p class="pub-tldr">{{ pub.tldr }}</p>{%- endif -%}
+    <div class="pub-links">
+      <a class="btn btn-primary" href="{{ pub.url | relative_url }}">Details</a>
+      {%- if pub.links.paper -%}<a class="btn" href="{{ pub.links.paper }}" target="_blank" rel="noopener">Paper</a>{%- endif -%}
+      {%- if pub.links.pdf -%}<a class="btn" href="{{ pub.links.pdf }}" target="_blank" rel="noopener">PDF</a>{%- endif -%}
+      {%- if pub.links.arxiv -%}<a class="btn" href="{{ pub.links.arxiv }}" target="_blank" rel="noopener">arXiv</a>{%- endif -%}
+      {%- if pub.links.code -%}<a class="btn" href="{{ pub.links.code }}" target="_blank" rel="noopener">Code</a>{%- endif -%}
+      {%- unless include.compact -%}
+        {%- if pub.abstract -%}<button class="btn" data-toggle="abs-{{ uid }}" aria-expanded="false">Abstract</button>{%- endif -%}
+        {%- if pub.bibtex -%}<button class="btn" data-toggle="bib-{{ uid }}" aria-expanded="false">BibTeX</button>{%- endif -%}
+      {%- endunless -%}
+    </div>
+    {%- unless include.compact -%}
+      {%- if pub.abstract -%}<div class="pub-panel" id="abs-{{ uid }}" hidden><p>{{ pub.abstract }}</p></div>{%- endif -%}
+      {%- if pub.bibtex -%}
+      <div class="pub-panel" id="bib-{{ uid }}" hidden>
+        <button class="copy-btn" data-copy="bib-{{ uid }}-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+        <pre id="bib-{{ uid }}-code">{{ pub.bibtex | strip | xml_escape }}</pre>
+      </div>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+</article>

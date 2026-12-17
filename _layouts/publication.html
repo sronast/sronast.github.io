@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{%- capture me -%}<strong class="me">{{ site.author.name }}</strong>{%- endcapture -%}
+<article class="paper">
+  <a class="back-link" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta">
+      {%- if page.venue_short -%}<span class="venue-badge static">{{ page.venue_short }}</span>{%- endif -%}
+      {%- if page.award -%}<span class="award"><i class="fa-solid fa-trophy"></i> {{ page.award }}</span>{%- endif -%}
+    </div>
+    <h1 class="paper-title">{{ page.title }}</h1>
+    <p class="pub-authors">{{ page.authors | join: ", " | replace: site.author.name, me }}</p>
+    {%- if page.author_note -%}<p class="author-note">{{ page.author_note }}</p>{%- endif -%}
+    <p class="pub-venue"><em>{{ page.venue }}</em>, {{ page.year }}</p>
+    <div class="pub-links">
+      {%- if page.links.paper -%}<a class="btn btn-primary" href="{{ page.links.paper }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a>{%- endif -%}
+      {%- if page.links.pdf -%}<a class="btn" href="{{ page.links.pdf }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a>{%- endif -%}
+      {%- if page.links.arxiv -%}<a class="btn" href="{{ page.links.arxiv }}" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a>{%- endif -%}
+      {%- if page.links.code -%}<a class="btn" href="{{ page.links.code }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>{%- endif -%}
+      {%- if page.links.scholar -%}<a class="btn" href="{{ page.links.scholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>{%- endif -%}
+    </div>
+  </header>
+
+  {%- if page.thumbnail -%}
+  <figure class="paper-figure">
+    <img src="{{ page.thumbnail | relative_url }}" alt="Overview figure for {{ page.title | escape }}">
+    {%- if page.figure_caption -%}<figcaption>{{ page.figure_caption }}</figcaption>{%- endif -%}
+  </figure>
+  {%- endif -%}
+
+  {%- if page.tldr -%}
+  <div class="tldr"><span class="tldr-label">TL;DR</span> {{ page.tldr }}</div>
+  {%- endif -%}
+
+  {%- if page.highlights -%}
+  <ul class="highlights">
+    {%- for h in page.highlights -%}<li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- if page.abstract -%}
+  <section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">{{ page.abstract }}</p>
+  </section>
+  {%- endif -%}
+
+  {%- if page.bibtex -%}
+  <section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">{{ page.bibtex | strip | xml_escape }}</pre>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign pubs = site.publications | sort: "date" | reverse -%}
+  {%- for p in pubs -%}
+    {%- if p.url == page.url -%}
+      {%- assign i = forloop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign prev_i = i | minus: 1 -%}
+  {%- assign next_i = i | plus: 1 -%}
+  <nav class="paper-pager" aria-label="More publications">
+    {%- if prev_i >= 0 -%}{%- assign p = pubs[prev_i] -%}
+      <a href="{{ p.url | relative_url }}" class="pager-prev"><span>Newer</span>{{ p.title }}</a>
+    {%- else -%}<span></span>{%- endif -%}
+    {%- if next_i < pubs.size -%}{%- assign p = pubs[next_i] -%}
+      <a href="{{ p.url | relative_url }}" class="pager-next"><span>Older</span>{{ p.title }}</a>
+    {%- endif -%}
+  </nav>
+</article>

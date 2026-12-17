@@ -1,0 +1,83 @@
+---
+layout: default
+title: About
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="hero-name">{{ site.author.name }}</h1>
+    <p class="hero-role">{{ site.author.role }} · <a href="{{ site.author.affiliation_url }}" target="_blank" rel="noopener">{{ site.author.affiliation }}</a></p>
+    <p class="hero-sub"><i class="fa-solid fa-location-dot"></i> {{ site.author.location }} &nbsp;·&nbsp; <i class="fa-solid fa-envelope"></i> <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+    {% include social.html %}
+
+    <div class="hero-bio">
+      <p>
+        I'm a Ph.D. student in Computer Science at <a href="https://www.fsu.edu/" target="_blank" rel="noopener">Florida State University</a>,
+        where I work as a Graduate Research Assistant advised by
+        <a href="{{ site.author.advisor_url }}" target="_blank" rel="noopener">{{ site.author.advisor }}</a>.
+        My research is on <strong>data-efficient and weakly supervised machine learning</strong>, including
+        active learning, domain adaptation, and learning with noisy labels, and on
+        <strong>vision-language and generative models</strong>, with a focus on healthcare.
+      </p>
+      <p>
+        Recent work includes ranking pre-trained models in unlabeled target domains using generative surrogates
+        built from VLMs, LLMs and diffusion models
+        (<a href="{{ '/publications/model-ranking-generative-surrogates-wacv-2027/' | relative_url }}">WACV 2027</a>),
+        a vision-language model for radiology report generation
+        (<a href="{{ '/publications/medivlm-emnlp-2025/' | relative_url }}">EMNLP 2025</a>), active learning for 3D molecular
+        graphs (<a href="{{ '/publications/al-3d-molecular-graphs-neurips-2024/' | relative_url }}">NeurIPS 2024</a>), and
+        source-free domain adaptation for health-behavior prediction
+        (<a href="{{ '/publications/jmir-aging-2026-sfda/' | relative_url }}">JMIR Aging 2026</a>). I'm currently working on
+        clinically consistent radiology report generation, cleaning noisy labels in 3D molecular datasets, and
+        explainable AI for predicting suicidal intent.
+      </p>
+      <p>
+        Before FSU, I was a Computer Vision Researcher at <a href="https://www.naamii.org.np/" target="_blank" rel="noopener">NAAMII</a>
+        in Nepal, working on medical image segmentation and federated learning (our team won
+        <a href="{{ '/publications/hog-multitask-segmentation-media-2023/' | relative_url }}">first place in the MICCAI 2021 FetReg challenge</a>),
+        and a Machine Learning Engineer at Redev Technology (London, remote), building detection pipelines for edge devices.
+        I received my M.S. in Computer Science from FSU (2025) and my B.E. in Computer Engineering from
+        IOE Pulchowk Campus, Tribhuvan University.
+      </p>
+    </div>
+
+    <ul class="interests" aria-label="Research interests">
+      <li>Vision-Language Models</li>
+      <li>Generative AI</li>
+      <li>Active Learning</li>
+      <li>Domain Adaptation</li>
+      <li>Weakly Supervised Learning</li>
+      <li>Medical AI</li>
+      <li>Geometric Deep Learning</li>
+    </ul>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
+      <a class="btn btn-lg" href="{{ site.author.cv_pdf | relative_url }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> Download CV</a>
+    </div>
+  </div>
+
+  <div class="hero-photo">
+    <img src="{{ site.author.photo | relative_url }}" alt="Photo of {{ site.author.name }}">
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>News</h2>
+    <a href="{{ '/news/' | relative_url }}">All news <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  {% include news-list.html limit=site.home_news_count %}
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Selected Publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="pub-list">
+    {% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
+    {% for pub in selected limit: 5 %}
+      {% include pub-card.html pub=pub compact=true %}
+    {% endfor %}
+  </div>
+</section>

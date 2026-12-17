@@ -1,0 +1,27 @@
+{%- comment -%}
+  Renders news from _data/news.yml, newest first.
+  Usage: {% include news-list.html limit=6 %}   (omit limit to show all)
+  Pass group_by_year=true to add year headings (used on the News page).
+{%- endcomment -%}
+{%- assign items = site.data.news | sort: "date" | reverse -%}
+{%- assign limit = include.limit | default: items.size -%}
+{%- assign current_year = "" -%}
+{%- if include.group_by_year -%}<div class="news-years">{%- else -%}<ul class="news">{%- endif -%}
+{%- for item in items limit: limit -%}
+  {%- assign y = item.date | date: "%Y" -%}
+  {%- if include.group_by_year and y != current_year -%}
+    {%- unless forloop.first -%}</ul>{%- endunless -%}
+    <h2 class="year-heading" id="y{{ y }}">{{ y }}</h2>
+    <ul class="news">
+    {%- assign current_year = y -%}
+  {%- endif -%}
+  <li class="news-item">
+    <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.precision == "year" %}{{ item.date | date: "%Y" }}{% else %}{{ item.date | date: "%b %Y" }}{% endif %}</time>
+    <div class="news-text">
+      {%- if item.type -%}<span class="tag tag-{{ item.type }}">{{ item.type }}</span> {% endif -%}
+      {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+    </div>
+  </li>
+{%- endfor -%}
+</ul>
+{%- if include.group_by_year -%}</div>{%- endif -%}

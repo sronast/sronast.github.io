@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Histogram of Oriented Gradients Meet Deep Learning: A Novel Multi-task Deep Network for 2D Surgical Image Semantic Segmentation · Ronast Subedi</title>
+  
+  <meta name="description" content="Multi-task segmentation without extra labels: HOG features generated automatically serve as a free auxiliary task, improving UNet and U2Net and winning the F...">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/hog-multitask-segmentation-media-2023/">
+  <meta property="og:title" content="Histogram of Oriented Gradients Meet Deep Learning: A Novel Multi-task Deep Network for 2D Surgical Image Semantic Segmentation · Ronast Subedi">
+  <meta property="og:description" content="Multi-task segmentation without extra labels: HOG features generated automatically serve as a free auxiliary task, improving UNet and U2Net and winning the F...">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/hog.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/publications/hog-multitask-segmentation-media-2023/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">MedIA 2023</span><span class="award"><i class="fa-solid fa-trophy"></i> Winner, FetReg 2021 @ MICCAI</span></div>
+    <h1 class="paper-title">Histogram of Oriented Gradients Meet Deep Learning: A Novel Multi-task Deep Network for 2D Surgical Image Semantic Segmentation</h1>
+    <p class="pub-authors">Binod Bhattarai, <strong class="me">Ronast Subedi</strong>*, Rebati Raman Gaire*, Eduard Vazquez, Danail Stoyanov</p><p class="author-note">* equal contribution</p><p class="pub-venue"><em>Medical Image Analysis, vol. 85, 102747</em>, 2023</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://doi.org/10.1016/j.media.2023.102747" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://www.sciencedirect.com/science/article/pii/S1361841523000087" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> PDF</a><a class="btn" href="https://github.com/rrgaire/medical_image_segmentation" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/hog.jpg" alt="Overview figure for Histogram of Oriented Gradients Meet Deep Learning: A Novel Multi-task Deep Network for 2D Surgical Image Semantic Segmentation"></figure><div class="tldr"><span class="tldr-label">TL;DR</span> Multi-task segmentation without extra labels: HOG features generated automatically serve as a free auxiliary task, improving UNet and U2Net and winning the FetReg 2021 challenge.</div><ul class="highlights"><li><strong>1st place</strong> in the FetReg EndoVis challenge at MICCAI 2021</li><li><strong>Up to 13%</strong> IoU gain over UNet / U2Net baselines</li><li><strong>Zero</strong> extra annotation for the auxiliary task</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Multi-task learning, training one network on a main task and a related auxiliary task, is a reliable way to learn
+better features. In medical imaging, though, every auxiliary task normally needs its own expert annotations, which
+are slow and expensive to collect. We asked: <em>can we get the benefit of multi-task learning without annotating
+anything extra?</em></p>
+
+<h2 id="approach">Approach</h2>
+
+<p>We use <strong>Histogram of Oriented Gradients (HOG)</strong>, a classic hand-crafted descriptor of edges and shape, to create
+pseudo-labels for an auxiliary task automatically. The network has two heads:</p>
+
+<ul>
+  <li>a <strong>segmentation head</strong> trained on the ground-truth masks (primary task), and</li>
+  <li>a <strong>HOG-prediction head</strong> trained to reproduce the HOG features of the input (auxiliary task).</li>
+</ul>
+
+<p>Both losses are minimized jointly, so the shared encoder learns structure-aware features at no annotation cost. We
+plugged this into two widely used segmentation networks, <strong>UNet</strong> and <strong>U2Net</strong>.</p>
+
+<h2 id="results">Results</h2>
+
+<p>On two medical image segmentation datasets, the HOG-based multi-task models consistently beat their single-task
+counterparts, improving IoU by up to 13%. The method won <strong>first place in the FetReg 2021 EndoVis sub-challenge on
+placental vessel segmentation</strong> at MICCAI 2021.</p>
+
+<h2 id="my-role">My role</h2>
+
+<p>Co-first author. I co-developed the multi-task method, implemented the models, ran the experiments, and was part of
+the team that won the FetReg challenge.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">We present our novel deep multi-task learning method for medical image segmentation. Existing multi-task methods demand ground truth annotations for both the primary and auxiliary tasks. Contrary to it, we propose to generate the pseudo-labels of an auxiliary task in an unsupervised manner. To generate the pseudo-labels, we leverage Histogram of Oriented Gradients (HOGs), one of the most widely used and powerful hand-crafted features for detection. Together with the ground truth semantic segmentation masks for the primary task and pseudo-labels for the auxiliary task, we learn the parameters of the deep network to minimize the loss of both the primary task and the auxiliary task jointly. We employed our method on two powerful and widely used semantic segmentation networks: UNet and U2Net to train in a multi-task setup. To validate our hypothesis, we performed experiments on two different medical image segmentation data sets. From the extensive quantitative and qualitative results, we observe that our method consistently improves the performance compared to the counter-part method. Moreover, our method is the winner of FetReg Endovis Sub-challenge on Semantic Segmentation organised in conjunction with MICCAI 2021.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@article{bhattarai2023histogram,
+  title     = {Histogram of oriented gradients meet deep learning: A novel multi-task deep network for 2D surgical image semantic segmentation},
+  author    = {Bhattarai, Binod and Subedi, Ronast and Gaire, Rebati Raman and Vazquez, Eduard and Stoyanov, Danail},
+  journal   = {Medical Image Analysis},
+  volume    = {85},
+  pages     = {102747},
+  year      = {2023},
+  publisher = {Elsevier}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/why-is-the-winner-the-best-cvpr-2023/" class="pager-prev"><span>Newer</span>Why is the Winner the Best?</a><a href="/publications/real-world-sr-ictis-2021/" class="pager-next"><span>Older</span>GAN-Based Two-Step Pipeline for Real-World Image Super-Resolution</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

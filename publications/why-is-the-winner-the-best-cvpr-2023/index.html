@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Why is the Winner the Best? · Ronast Subedi</title>
+  
+  <meta name="description" content="A multi-center study of all 80 competitions at IEEE ISBI 2021 and MICCAI 2021 that identifies what winning biomedical image analysis solutions have in common.">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/why-is-the-winner-the-best-cvpr-2023/">
+  <meta property="og:title" content="Why is the Winner the Best? · Ronast Subedi">
+  <meta property="og:description" content="A multi-center study of all 80 competitions at IEEE ISBI 2021 and MICCAI 2021 that identifies what winning biomedical image analysis solutions have in common.">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/cvpr.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/publications/why-is-the-winner-the-best-cvpr-2023/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">CVPR 2023</span></div>
+    <h1 class="paper-title">Why is the Winner the Best?</h1>
+    <p class="pub-authors">Matthias Eisenmann, Annika Reinke, Vivienn Weru, Minu D. Tizabi, Fabian Isensee, Tim J. Adler, Sharib Ali, …, <strong class="me">Ronast Subedi</strong>, …, Lena Maier-Hein</p><p class="pub-venue"><em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 19955–19966</em>, 2023</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://openaccess.thecvf.com/content/CVPR2023/html/Eisenmann_Why_Is_the_Winner_the_Best_CVPR_2023_paper.html" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://arxiv.org/abs/2303.17719" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/cvpr.jpg" alt="Overview figure for Why is the Winner the Best?"></figure><div class="tldr"><span class="tldr-label">TL;DR</span> A multi-center study of all 80 competitions at IEEE ISBI 2021 and MICCAI 2021 that identifies what winning biomedical image analysis solutions have in common.</div><ul class="highlights"><li><strong>80</strong> competitions analyzed (ISBI &amp; MICCAI 2021)</li><li><strong>63%</strong> of winners used multi-task learning</li><li><strong>100%</strong> of winners focused on data augmentation</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Benchmark challenges are how the biomedical imaging community compares methods, but rarely does anyone ask what
+these competitions actually teach us. Do they drive scientific progress? What strategies do winning teams share?</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>This large, multi-center study analyzed <strong>all 80 competitions</strong> held at IEEE ISBI 2021 and MICCAI 2021. Participating
+teams provided detailed descriptions of their algorithms and development strategies, which were linked to their
+final rankings and analyzed statistically.</p>
+
+<h2 id="key-findings">Key findings</h2>
+
+<ul>
+  <li>Winning solutions typically used <strong>multi-task learning (63%)</strong> and/or <strong>multi-stage pipelines (61%)</strong>.</li>
+  <li>Nearly all focused on <strong>augmentation (100%)</strong>, <strong>preprocessing (97%)</strong>, <strong>data curation (79%)</strong>, and
+<strong>postprocessing (66%)</strong>.</li>
+  <li>Top teams consistently <strong>reflected the evaluation metric in their method design</strong> and <strong>analyzed failure cases</strong>.</li>
+  <li>According to organizers, 43% of winning algorithms exceeded the state of the art, but only 11% fully solved the
+underlying problem, leaving clear open research questions.</li>
+</ul>
+
+<h2 id="my-role">My role</h2>
+
+<p>Co-author as part of a participating challenge team. Our team won first place in the
+<a href="/publications/hog-multitask-segmentation-media-2023/">FetReg 2021 challenge</a> at MICCAI 2021, one of the competitions
+included in this study.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">International benchmarking competitions have become fundamental for the comparative performance assessment of image analysis methods. However, little attention has been given to investigating what can be learnt from these competitions. Do they really generate scientific progress? What are common and successful participation strategies? What makes a solution superior to a competing method? To address this gap in the literature, we performed a multi-center study with all 80 competitions that were conducted in the scope of IEEE ISBI 2021 and MICCAI 2021. Statistical analyses performed based on comprehensive descriptions of the submitted algorithms linked to their rank as well as the underlying participation strategies revealed common characteristics of winning solutions. These typically include the use of multi-task learning (63%) and/or multi-stage pipelines (61%), and a focus on augmentation (100%), image preprocessing (97%), data curation (79%), and postprocessing (66%). The "typical" lead of a winning team is a computer scientist with a doctoral degree, five years of experience in biomedical image analysis, and four years of experience in deep learning. Two core general development strategies stood out for highly-ranked teams: the reflection of the metrics in the method design and the focus on analyzing and handling failure cases. According to the organizers, 43% of the winning algorithms exceeded the state of the art but only 11% completely solved the respective domain problem. The insights of our study could help researchers (1) improve algorithm development strategies when approaching new problems, and (2) focus on open research questions revealed by this work.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@inproceedings{eisenmann2023winner,
+  title     = {Why is the winner the best?},
+  author    = {Eisenmann, Matthias and Reinke, Annika and Weru, Vivienn and Tizabi, Minu D and Isensee, Fabian and Adler, Tim J and Ali, Sharib and others},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages     = {19955--19966},
+  year      = {2023}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/federated-surgical-segmentation-demi-2023/" class="pager-prev"><span>Newer</span>A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation</a><a href="/publications/hog-multitask-segmentation-media-2023/" class="pager-next"><span>Older</span>Histogram of Oriented Gradients Meet Deep Learning: A Novel Multi-task Deep Network for 2D Surgical Image Semantic Segmentation</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

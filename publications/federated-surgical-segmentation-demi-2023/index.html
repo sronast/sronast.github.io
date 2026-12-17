@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation · Ronast Subedi</title>
+  
+  <meta name="description" content="A privacy-preserving federated architecture that adapts surgical and diagnostic image segmentation across hospitals without sharing patient data.">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/federated-surgical-segmentation-demi-2023/">
+  <meta property="og:title" content="A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation · Ronast Subedi">
+  <meta property="og:description" content="A privacy-preserving federated architecture that adapts surgical and diagnostic image segmentation across hospitals without sharing patient data.">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/demi.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/publications/federated-surgical-segmentation-demi-2023/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">DEMI @ MICCAI 2023</span></div>
+    <h1 class="paper-title">A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation</h1>
+    <p class="pub-authors"><strong class="me">Ronast Subedi</strong>, Rebati Raman Gaire, Sharib Ali, Anh Nguyen, Danail Stoyanov, Binod Bhattarai</p><p class="pub-venue"><em>MICCAI Workshop on Data Engineering in Medical Imaging (DEMI), Springer LNCS, pp. 21–33</em>, 2023</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://link.springer.com/chapter/10.1007/978-3-031-44992-5_3" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://arxiv.org/abs/2306.08720" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/demi.jpg" alt="Overview figure for A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation"></figure><div class="tldr"><span class="tldr-label">TL;DR</span> A privacy-preserving federated architecture that adapts surgical and diagnostic image segmentation across hospitals without sharing patient data.</div><ul class="highlights"><li><strong>Privacy-preserving</strong>: no raw data leaves a center</li><li><strong>Cross-domain</strong> adaptation between sites</li><li><strong>2 benchmarks</strong>: polyp and skin-lesion segmentation</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Medical segmentation models need large, diverse training sets, but surgical and diagnostic data are expensive to
+annotate and often cannot be shared between hospitals because of privacy and legal constraints. On top of that,
+images from different centers look different (different equipment, protocols, and patient populations), so a model
+trained at one site degrades at another.</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>We propose a <strong>client-server federated architecture</strong> for cross-domain adaptation:</p>
+
+<ul>
+  <li>The <strong>server</strong> hosts a set of <em>immutable</em> parameters shared by the source and target domains, capturing
+domain-agnostic knowledge.</li>
+  <li>Each <strong>client</strong> (hospital) keeps its own <em>domain-specific</em> parameters locally and queries the server during
+training and inference.</li>
+</ul>
+
+<p>Because only model computations, not patient images, cross site boundaries, each center keeps control of its data
+while still benefiting from what other centers have learned.</p>
+
+<h2 id="results">Results</h2>
+
+<p>We evaluated the framework on two benchmarks, <strong>endoscopic polyp segmentation</strong> and <strong>skin lesion segmentation</strong>,
+where it outperformed competitive baselines and state-of-the-art methods both quantitatively and qualitatively.</p>
+
+<h2 id="my-role">My role</h2>
+
+<p>First author. I designed the federated architecture, implemented it, ran all experiments, and wrote the paper.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">This paper presents a solution to the cross-domain adaptation problem for 2D surgical image segmentation, explicitly considering the privacy protection of distributed datasets belonging to different centers. Deep learning architectures in medical image analysis necessitate extensive training data for better generalization. However, obtaining sufficient diagnostic and surgical data is still challenging, mainly due to the inherent cost of data curation and the need of experts for data annotation. Moreover, increased privacy and legal compliance concerns can make data sharing across clinical sites or regions difficult. Another ubiquitous challenge the medical datasets face is inevitable domain shifts among the collected data at the different centers. To this end, we propose a Client-server deep federated architecture for cross-domain adaptation. A server hosts a set of immutable parameters common to both the source and target domains. The clients consist of the respective domain-specific parameters and make requests to the server while learning their parameters and inferencing. We evaluate our framework in two benchmark datasets, demonstrating applicability in computer-assisted interventions for endoscopic polyp segmentation and diagnostic skin lesion detection and analysis. Our extensive quantitative and qualitative experiments demonstrate the superiority of the proposed method compared to competitive baseline and state-of-the-art methods.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@inproceedings{subedi2023client,
+  title        = {A client-server deep federated learning for cross-domain surgical image segmentation},
+  author       = {Subedi, Ronast and Gaire, Rebati Raman and Ali, Sharib and Nguyen, Anh and Stoyanov, Danail and Bhattarai, Binod},
+  booktitle    = {MICCAI Workshop on Data Engineering in Medical Imaging},
+  pages        = {21--33},
+  year         = {2023},
+  organization = {Springer}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/fetreg-challenge-media-2024/" class="pager-prev"><span>Newer</span>Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings</a><a href="/publications/why-is-the-winner-the-best-cvpr-2023/" class="pager-next"><span>Older</span>Why is the Winner the Best?</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

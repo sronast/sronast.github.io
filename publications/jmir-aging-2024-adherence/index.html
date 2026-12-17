@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning · Ronast Subedi</title>
+  
+  <meta name="description" content="Domain adaptation and deep learning to predict which older adults will adhere to computer-based cognitive training, improving accuracy, recall, and F1 by mor...">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/jmir-aging-2024-adherence/">
+  <meta property="og:title" content="Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning · Ronast Subedi">
+  <meta property="og:description" content="Domain adaptation and deep learning to predict which older adults will adhere to computer-based cognitive training, improving accuracy, recall, and F1 by mor...">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/jmir_gaf.png">
+  <meta property="og:url" content="https://subedironast.com.np/publications/jmir-aging-2024-adherence/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">JMIR Aging</span></div>
+    <h1 class="paper-title">Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning</h1>
+    <p class="pub-authors">Ankita Singh, Shayok Chakraborty, Zhe He, Yuanying Pang, Shenghao Zhang, <strong class="me">Ronast Subedi</strong>, Mia Liza Lustria, Neil Charness, Walter Boot</p><p class="pub-venue"><em>JMIR Aging, vol. 7, no. 1, e53793</em>, 2024</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://aging.jmir.org/2024/1/e53793" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/jmir_gaf.png" alt="Overview figure for Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning"><figcaption>Each participant's time series of play behavior is normalized, mapped to polar coordinates, and converted into a Gramian angular field (GAF) image, which is used to cluster participants with similar patterns for domain adaptation.</figcaption></figure><div class="tldr"><span class="tldr-label">TL;DR</span> Domain adaptation and deep learning to predict which older adults will adhere to computer-based cognitive training, improving accuracy, recall, and F1 by more than 15% over baselines.</div><ul class="highlights"><li><strong>&gt;15%</strong> improvement in accuracy, recall, and F1 over baselines</li><li><strong>Best accuracy</strong> with domain adaptation in all 3 experiments</li><li><strong>GAF images</strong> turn time series into images for clustering</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Cognitive training programs delivered on computers are a promising, scalable way to support cognitive health in
+older adults, yet many participants stop using them. Accurately predicting adherence from early usage data would
+let program designers personalize reminders or support. The challenge is that data from a single study is small,
+and models trained on one cohort do not always generalize to another.</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>Given a participant’s play patterns over the previous days, a deep convolutional network predicts whether they
+will meet the minimum adherence level the next day. Because each participant contributes little data, we used
+<strong>domain adaptation</strong> to borrow data from other participants with similar playing patterns. To find those
+participants, each time series is converted into a <strong>Gramian angular field</strong> image, and participants are
+clustered on these images before adaptation. Data came from two previously conducted cognitive training
+intervention studies.</p>
+
+<h2 id="results">Results</h2>
+
+<p>Across all three experiments on the two independent datasets, domain adaptation consistently gave the best
+accuracy, improving accuracy, recall, and F1 score by more than 15% compared with baseline methods.</p>
+
+<h2 id="my-role">My role</h2>
+
+<p>Co-author. I developed the domain adaptation CNN models and ran the experiments. This line of work continues in our
+<a href="/publications/jmir-aging-2026-sfda/">source-free domain adaptation paper (JMIR Aging 2026)</a>.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">Background: Cognitive impairment and dementia pose a significant challenge to the aging population, impacting the well-being, quality of life, and autonomy of affected individuals. As the population ages, this will place enormous strain on health care and economic systems. While computerized cognitive training programs have demonstrated some promise in addressing cognitive decline, adherence to these interventions can be challenging. Objective: The objective of this study is to improve the accuracy of predicting adherence lapses to ultimately develop tailored adherence support systems to promote engagement with cognitive training among older adults. Methods: Data from 2 previously conducted cognitive training intervention studies were used to forecast adherence levels among older participants. Deep convolutional neural networks were used to leverage their feature learning capabilities and predict adherence patterns based on past behavior. Domain adaptation (DA) was used to address the challenge of limited training data for each participant, by using data from other participants with similar playing patterns. Time series data were converted into image format using Gramian angular fields, to facilitate clustering of participants during DA. To the best of our knowledge, this is the first effort to use DA techniques to predict older adults' daily adherence to cognitive training programs. Results: Our results demonstrated the promise and potential of deep neural networks and DA for predicting adherence lapses. In all 3 studies, using 2 independent datasets, DA consistently produced the best accuracy values. Conclusions: Our findings highlight that deep learning and DA techniques can aid in the development of adherence support systems for computerized cognitive training, as well as for other interventions aimed at improving health, cognition, and well-being.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@article{singh2024predicting,
+  title     = {Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning},
+  author    = {Singh, Ankita and Chakraborty, Shayok and He, Zhe and Pang, Yuanying and Zhang, Shenghao and Subedi, Ronast and Lustria, Mia Liza and Charness, Neil and Boot, Walter},
+  journal   = {JMIR Aging},
+  volume    = {7},
+  number    = {1},
+  pages     = {e53793},
+  year      = {2024},
+  doi       = {10.2196/53793},
+  publisher = {JMIR Publications}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/al-3d-molecular-graphs-neurips-2024/" class="pager-prev"><span>Newer</span>Empowering Active Learning for 3D Molecular Graphs with Geometric Graph Isomorphism</a><a href="/publications/fetreg-challenge-media-2024/" class="pager-next"><span>Older</span>Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

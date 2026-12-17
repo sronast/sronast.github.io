@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings · Ronast Subedi</title>
+  
+  <meta name="description" content="Findings of the MICCAI FetReg2021 challenge, which released the first large-scale multi-center fetoscopy dataset for placental scene segmentation and video m...">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/fetreg-challenge-media-2024/">
+  <meta property="og:title" content="Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings · Ronast Subedi">
+  <meta property="og:description" content="Findings of the MICCAI FetReg2021 challenge, which released the first large-scale multi-center fetoscopy dataset for placental scene segmentation and video m...">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/fetreg.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/publications/fetreg-challenge-media-2024/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">MedIA 2024</span></div>
+    <h1 class="paper-title">Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings</h1>
+    <p class="pub-authors">Sophia Bano, Alessandro Casella, Francisco Vasconcelos, Abdul Qayyum, Abdesslam Benzinou, Moona Mazher, …, <strong class="me">Ronast Subedi</strong>, …, Danail Stoyanov</p><p class="pub-venue"><em>Medical Image Analysis, 103066</em>, 2024</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://www.sciencedirect.com/science/article/pii/S1361841523003262" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/fetreg.jpg" alt="Overview figure for Placental Vessel Segmentation and Registration in Fetoscopy: Literature Review and MICCAI FetReg2021 Challenge Findings"></figure><div class="tldr"><span class="tldr-label">TL;DR</span> Findings of the MICCAI FetReg2021 challenge, which released the first large-scale multi-center fetoscopy dataset for placental scene segmentation and video mosaicking, plus a literature review of computer-assisted TTTS surgery.</div><ul class="highlights"><li><strong>2,060</strong> pixel-annotated images from 18 in-vivo procedures</li><li><strong>First</strong> large-scale multi-center TTTS fetoscopy dataset</li><li><strong>7</strong> teams benchmarked on segmentation &amp; registration</li></ul><div class="prose">
+    <h2 id="background">Background</h2>
+
+<p>Twin-to-Twin Transfusion Syndrome (TTTS) is treated with fetoscopic laser surgery, a procedure made difficult by a
+narrow field of view, poor visibility, and changing illumination. Computer-assisted tools that segment vessels and
+stitch video frames into a wider mosaic could help surgeons, but progress has been limited by a lack of public data.</p>
+
+<h2 id="the-challenge">The challenge</h2>
+
+<p>The <strong>FetReg2021</strong> challenge, part of the MICCAI 2021 EndoVis challenges, released the first large-scale,
+multi-center TTTS dataset:</p>
+
+<ul>
+  <li><strong>Segmentation:</strong> 2,060 images from 18 in-vivo procedures, pixel-annotated for vessels, tool, fetus, and
+background.</li>
+  <li><strong>Registration / mosaicking:</strong> 18 video clips averaging 411 frames.</li>
+  <li>Methods were evaluated on an unseen test set of 658 annotated images and 6 clips from 6 procedures.</li>
+</ul>
+
+<p>The paper reports the results of the seven participating teams and a detailed literature review of
+computer-assisted intervention in TTTS fetoscopy.</p>
+
+<h2 id="my-role">My role</h2>
+
+<p>Co-author as a member of a participating team. Our team’s
+<a href="/publications/hog-multitask-segmentation-media-2023/">HOG-based multi-task segmentation method</a> won first place in
+the segmentation task of the challenge.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">Fetoscopy laser photocoagulation is a widely adopted procedure for treating Twin-to-Twin Transfusion Syndrome (TTTS). The procedure involves photocoagulation pathological anastomoses to restore a physiological blood exchange among twins. The procedure is particularly challenging, from the surgeon's side, due to the limited field of view, poor manoeuvrability of the fetoscope, poor visibility due to amniotic fluid turbidity, and variability in illumination. These challenges may lead to increased surgery time and incomplete ablation of pathological anastomoses, resulting in persistent TTTS. Computer-assisted intervention (CAI) can provide TTTS surgeons with decision support and context awareness by identifying key structures in the scene and expanding the fetoscopic field of view through video mosaicking. Research in this domain has been hampered by the lack of high-quality data to design, develop and test CAI algorithms. Through the Fetoscopic Placental Vessel Segmentation and Registration (FetReg2021) challenge, which was organized as part of the MICCAI2021 Endoscopic Vision (EndoVis) challenge, we released the first large-scale multi-center TTTS dataset for the development of generalized and robust semantic segmentation and video mosaicking algorithms with a focus on creating drift-free mosaics from long duration fetoscopy videos. For this challenge, we released a dataset of 2060 images, pixel-annotated for vessels, tool, fetus and background classes, from 18 in-vivo TTTS fetoscopy procedures and 18 short video clips of an average length of 411 frames for developing placental scene segmentation and frame registration for mosaicking techniques. Seven teams participated in this challenge and their model performance was assessed on an unseen test dataset of 658 pixel-annotated images from 6 fetoscopic procedures and 6 short clips. The challenge provided an opportunity to create generalized solutions for fetoscopic scene understanding and mosaicking. In this paper, we present the findings of the FetReg2021 challenge, alongside reporting a detailed literature review for CAI in TTTS fetoscopy.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@article{bano2023placental,
+  title     = {Placental vessel segmentation and registration in fetoscopy: literature review and MICCAI FetReg2021 challenge findings},
+  author    = {Bano, Sophia and Casella, Alessandro and Vasconcelos, Francisco and Qayyum, Abdul and Benzinou, Abdesslam and Mazher, Moona and others},
+  journal   = {Medical Image Analysis},
+  pages     = {103066},
+  year      = {2023},
+  publisher = {Elsevier}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/jmir-aging-2024-adherence/" class="pager-prev"><span>Newer</span>Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults: Study of Domain Adaptation and Deep Learning</a><a href="/publications/federated-surgical-segmentation-demi-2023/" class="pager-next"><span>Older</span>A Client-server Deep Federated Learning for Cross-domain Surgical Image Segmentation</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

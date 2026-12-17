@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Ranking Models Without Labels: Generating a Target Domain to Test On · Ronast Subedi</title>
+  
+  <meta name="description" content="You have a zoo of pre-trained models and a new domain with no labels. Which model should you deploy? A walkthrough of our WACV 2027 paper, which answers this...">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/blog/ranking-models-without-labels/">
+  <meta property="og:title" content="Ranking Models Without Labels: Generating a Target Domain to Test On · Ronast Subedi">
+  <meta property="og:description" content="You have a zoo of pre-trained models and a new domain with no labels. Which model should you deploy? A walkthrough of our WACV 2027 paper, which answers this...">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/profile_pic1.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/blog/ranking-models-without-labels/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body class="blog">
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/" class="active" aria-current="page">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="post">
+  <a class="post-back" href="/blog/">&larr; Back</a>
+
+  <header class="post-header">
+    <time class="post-fulldate" datetime="2026-12-17">Thursday, December 17, 2026</time>
+    <h1 class="post-heading">Ranking Models Without Labels: Generating a Target Domain to Test On</h1>
+    <div class="post-meta">
+      <span><i class="fa-regular fa-clock"></i> 3 min read</span><span class="post-tags"><a href="/blog/?tag=model-selection">model-selection</a><a href="/blog/?tag=domain-adaptation">domain-adaptation</a><a href="/blog/?tag=diffusion">diffusion</a><a href="/blog/?tag=vlm">vlm</a><a href="/blog/?tag=paper-walkthrough">paper-walkthrough</a></span></div>
+  </header>
+
+  <div class="post-body">
+    <p>Picture a common situation. You have a <strong>model zoo</strong>: dozens of networks trained on the same labeled source data
+but with different architectures, pre-training and hyperparameters. Now you need to deploy on a new <strong>target
+domain</strong> (sketches instead of photos, or paintings, or clip art), and you have plenty of target images but <strong>no
+labels</strong>.</p>
+
+<p>Which model do you pick?</p>
+
+<p>With labels, the answer is easy: evaluate every model on the target data and take the best one. Without labels,
+people usually pick one at random and adapt it with unsupervised domain adaptation (UDA), hoping it was a good
+starting point. This post walks through our
+<a href="/publications/model-ranking-generative-surrogates-wacv-2027/">WACV 2027 paper</a>, which takes a different route:
+<strong>if there’s no labeled target data, generate some.</strong></p>
+
+<h2 id="why-existing-approaches-fall-short">Why existing approaches fall short</h2>
+
+<p>There are two main families of label-free model ranking:</p>
+
+<ul>
+  <li><strong>Pseudo-labels or unsupervised accuracy estimators</strong> (such as ATC, SND and ALine) guess each model’s accuracy
+without labels. Pseudo-labels are noisy, and these methods can only rank by accuracy. They cannot use
+transferability metrics like LEEP, LogME or H-Score, which need labeled samples.</li>
+  <li><strong>Proxy-dataset methods</strong> search a collection of other labeled datasets for one that resembles the target. That
+assumes such a dataset exists, which is often not true in practice.</li>
+</ul>
+
+<h2 id="the-idea-a-labeled-surrogate-of-the-target-domain">The idea: a labeled surrogate of the target domain</h2>
+
+<p>We construct a synthetic dataset that <strong>looks like the target domain</strong> while <strong>keeping the labels of the source
+images</strong>. Then we rank the models on that surrogate as if it were labeled target data.</p>
+
+<p><img src="/assets/img/publication_preview/wacv.jpg" alt="Surrogate data generation pipeline" /></p>
+
+<p>The pipeline has three stages.</p>
+
+<h3 id="1-describe-the-target-domain-in-words">1. Describe the target domain in words</h3>
+
+<p>A vision-language model (we use Moondream 2) looks at a small number of unlabeled target images and describes their
+visual traits: style, medium, texture, lighting, perspective, level of detail, mood. Pooling these answers gives a
+<strong>dictionary of target-domain attributes</strong>, a compact text summary of what the target domain looks like.</p>
+
+<h3 id="2-rewrite-source-captions-in-the-target-style">2. Rewrite source captions in the target style</h3>
+
+<p>Each labeled source image gets a caption from a VLM. An instruction-tuned LLM (Llama-3.1-8B-Instruct) then
+rewrites that caption, keeping the object intact but blending in attributes sampled from the target dictionary.
+“A photo of an ambulance on a street” turns into something like “a pencil sketch of an ambulance, rough hatching,
+monochrome.”</p>
+
+<h3 id="3-generate-images-that-keep-the-label">3. Generate images that keep the label</h3>
+
+<p>Stable Diffusion XL, <strong>LoRA fine-tuned</strong> on the unlabeled target images, generates an image from the rewritten
+caption. To make sure the generated image still shows the <em>same object</em>, and therefore keeps the source label, we
+condition generation on the source image’s structure through <strong>ControlNet</strong>.</p>
+
+<p>The result is a labeled dataset in the target style. Every model in the zoo is evaluated on it, and the models are
+ranked.</p>
+
+<h2 id="does-it-work">Does it work?</h2>
+
+<p>We compared the predicted rankings against ground-truth rankings (obtained with real target labels) using Kendall’s
+τ and Spearman’s ρ, on DomainNet, Office-Home and Office-Caltech.</p>
+
+<ul>
+  <li><strong>Transferability-based ranking.</strong> Because the surrogate data is labeled, we can rank with six transferability
+metrics (H-Score, LEEP, LogME, NCE, PACTran, LFC). On DomainNet, our method gave the best result in 10 to 12 of
+the 12 test cases for each domain pair, and in most cases it beat methods that <em>do</em> use labeled target or proxy
+data.</li>
+  <li><strong>Accuracy-based ranking.</strong> It consistently outperformed the unsupervised accuracy estimators on every
+source-target pair.</li>
+  <li><strong>Both components matter.</strong> Removing the target attributes or removing ControlNet lowers ranking quality. The
+attributes steer the style, and ControlNet keeps the label correct.</li>
+  <li><strong>It needs few target images.</strong> Ranking stays accurate even when only a small percentage of the unlabeled target
+data is used to build the attribute dictionary and fine-tune the LoRA.</li>
+</ul>
+
+<h2 id="rank-first-then-adapt">Rank first, then adapt</h2>
+
+<p>The practical payoff shows up when you include adaptation. For a 40-model zoo on Real → Sketch:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Approach</th>
+      <th>Estimated time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Adapt all 40 models with UDA, then pick the best</td>
+      <td>~80 hours</td>
+    </tr>
+    <tr>
+      <td>Ours: generate surrogates once, rank, adapt only the top model</td>
+      <td>~7.2 hours</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>That is roughly an <strong>11× speedup</strong>, and adapting the model we select clearly beats adapting a randomly chosen
+one.</p>
+
+<h2 id="limitations">Limitations</h2>
+
+<p>As with domain adaptation in general, things get harder when the gap between source and target is very large. In
+that case, both generating faithful surrogates and adapting the chosen model become more difficult.</p>
+
+<h2 id="takeaway">Takeaway</h2>
+
+<p>Generative models are good enough now that we can <strong>create the evaluation data we’re missing</strong>. By combining a VLM
+to describe the target, an LLM to translate captions, and a diffusion model to render labeled images, we can choose
+the right pre-trained model for an unlabeled domain without any target annotations.</p>
+
+<p>The code is open-source at <a href="https://github.com/sronast/vmr_wacv">github.com/sronast/vmr_wacv</a>, and the full
+details are in the <a href="/publications/model-ranking-generative-surrogates-wacv-2027/">paper page</a>.</p>
+
+  </div>
+
+  <nav class="post-pager" aria-label="More posts"><span></span></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

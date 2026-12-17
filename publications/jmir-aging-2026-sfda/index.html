@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation · Ronast Subedi</title>
+  
+  <meta name="description" content="Predicting when older adults will lapse in cognitive training by adapting models trained on other studies, without ever accessing those studies' private data.">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/jmir-aging-2026-sfda/">
+  <meta property="og:title" content="Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation · Ronast Subedi">
+  <meta property="og:description" content="Predicting when older adults will lapse in cognitive training by adapting models trained on other studies, without ever accessing those studies' private data.">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/jmir_sfda.png">
+  <meta property="og:url" content="https://subedironast.com.np/publications/jmir-aging-2026-sfda/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">JMIR Aging</span></div>
+    <h1 class="paper-title">Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation</h1>
+    <p class="pub-authors"><strong class="me">Ronast Subedi</strong>, Shayok Chakraborty, Zhe He, Yuanying Pang, Shenghao Zhang, Mia Liza Lustria, Neil Charness, Walter Boot</p><p class="pub-venue"><em>JMIR Aging, vol. 9, e79123</em>, 2026</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://aging.jmir.org/2026/1/e79123" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ky1Tq6QAAAAJ&citation_for_view=ky1Tq6QAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/jmir_sfda.png" alt="Overview figure for Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation"><figcaption>Source-free domain adaptation: a model trained on a source study's (locked) data initializes the target model, which is then adapted using only the target participants' data.</figcaption></figure><div class="tldr"><span class="tldr-label">TL;DR</span> Predicting when older adults will lapse in cognitive training by adapting models trained on other studies, without ever accessing those studies' private data.</div><ul class="highlights"><li><strong>First</strong> use of source-free domain adaptation for daily adherence prediction</li><li><strong>3</strong> cognitive training intervention studies</li><li><strong>Privacy-preserving</strong>: source data is never shared</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Computer-based cognitive training can help slow cognitive decline in older adults, but only if people keep doing
+it. Predicting adherence lapses ahead of time would allow personalized reminders and support. Deep learning models
+for this need more data than any single participant provides. Our <a href="/publications/jmir-aging-2024-adherence/">earlier work</a>
+borrowed data from other participants and studies through domain adaptation. In practice, though, data from other
+clinical studies often <strong>cannot be shared</strong> because of privacy and confidentiality constraints.</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>We use <strong>source-free domain adaptation (SFDA)</strong>. Instead of sharing data, a study shares only a <em>trained model</em>:</p>
+
+<ul>
+  <li>A 1D convolutional network is trained on a <strong>source</strong> study’s participants to predict whether a participant
+will meet the minimum adherence level on the next day, based on recent play patterns.</li>
+  <li>That model initializes a model for the <strong>target</strong> participants, which is then adapted using only the target
+data, with SFDA techniques such as local structure clustering. The source dataset itself is never accessed.</li>
+</ul>
+
+<p>To our knowledge, this is the first use of SFDA to predict older adults’ daily adherence to cognitive training.</p>
+
+<h2 id="results">Results</h2>
+
+<p>Using data from <strong>three</strong> previously conducted cognitive training intervention studies, deep learning models
+combined with SFDA accurately predicted adherence lapses while keeping the source studies’ data private.</p>
+
+<h2 id="my-role">My role</h2>
+
+<p>First author. I developed the source-free domain adaptation approach, ran the experiments, and wrote the paper.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">Background: Cognitive decline in the aging population presents an unprecedented challenge worldwide. Recent research has shown the potential of cognitive training programs to mitigate cognitive decline. However, these interventions require sustained adherence to be effective, which can be challenging. Objective: In this study, we aim to enhance the accuracy of predicting adherence patterns in cognitive training programs for older adults, with the goal of developing personalized support systems that promote adherence and improve cognitive outcomes. Methods: A major challenge in developing deep neural networks for predicting adherence patterns is the limited availability of individual participants' training data. Although domain adaptation techniques can address this issue by leveraging training data from other clinical studies, our research considers a more practical scenario where the use of such data from other studies is restricted due to privacy and confidentiality concerns. Therefore, we used source-free domain adaptation (SFDA), which uses models trained on other cognitive studies without requiring access to the corresponding datasets. To the best of our knowledge, this is the first effort to use SFDA to predict older adults' daily adherence to cognitive training programs. Results: Using data from 3 previously conducted cognitive training intervention studies, our results demonstrated the efficacy of deep learning models combined with SFDA to accurately predict adherence lapses while addressing data privacy concerns. Conclusions: Our findings indicate that deep learning and SFDA techniques can be useful in the development of adherence support systems for computerized cognitive training, aimed at improving the health and well-being of older adults.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@article{subedi2026predicting,
+  title   = {Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation},
+  author  = {Subedi, Ronast and Chakraborty, Shayok and He, Zhe and Pang, Yuanying and Zhang, Shenghao and Lustria, Mia Liza and Charness, Neil and Boot, Walter},
+  journal = {JMIR Aging},
+  volume  = {9},
+  pages   = {e79123},
+  year    = {2026},
+  doi     = {10.2196/79123}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><a href="/publications/model-ranking-generative-surrogates-wacv-2027/" class="pager-prev"><span>Newer</span>An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates</a><a href="/publications/medivlm-emnlp-2025/" class="pager-next"><span>Older</span>MediVLM: A Vision Language Model for Radiology Report Generation from Medical Images</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

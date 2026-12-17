@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates · Ronast Subedi</title>
+  
+  <meta name="description" content="Which pre-trained model should you deploy on a new, unlabeled domain? We generate a labeled surrogate dataset in the target style with VLMs, LLMs and diffusi...">
+  <meta name="author" content="Ronast Subedi">
+  <link rel="canonical" href="https://subedironast.com.np/publications/model-ranking-generative-surrogates-wacv-2027/">
+  <meta property="og:title" content="An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates · Ronast Subedi">
+  <meta property="og:description" content="Which pre-trained model should you deploy on a new, unlabeled domain? We generate a labeled surrogate dataset in the target style with VLMs, LLMs and diffusi...">
+  <meta property="og:image" content="https://subedironast.com.np/assets/img/publication_preview/wacv.jpg">
+  <meta property="og:url" content="https://subedironast.com.np/publications/model-ranking-generative-surrogates-wacv-2027/">
+  <meta name="theme-color" content="#1f7a4a">
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f7a4a'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif'>R</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="nav-brand" href="/">Ronast Subedi</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      
+        
+        <li><a href="/">About</a></li>
+      
+        
+        <li><a href="/publications/" class="active" aria-current="page">Publications</a></li>
+      
+        
+        <li><a href="/news/">News</a></li>
+      
+        
+        <li><a href="/blog/">Blog</a></li>
+      
+        
+        <li><a href="/cv/">CV</a></li>
+      
+      <li>
+        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    <article class="paper">
+  <a class="back-link" href="/publications/"><i class="fa-solid fa-arrow-left"></i> All publications</a>
+
+  <header class="paper-header">
+    <div class="paper-meta"><span class="venue-badge static">WACV 2027</span></div>
+    <h1 class="paper-title">An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates</h1>
+    <p class="pub-authors"><strong class="me">Ronast Subedi</strong>, Bishal Bashyal, Aliza Subedi, Shayok Chakraborty</p><p class="pub-venue"><em>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)</em>, 2027</p>
+    <div class="pub-links"><a class="btn btn-primary" href="https://github.com/sronast/vmr_wacv" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i> Paper</a><a class="btn" href="https://github.com/sronast/vmr_wacv" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
+  </header><figure class="paper-figure">
+    <img src="/assets/img/publication_preview/wacv.jpg" alt="Overview figure for An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates"><figcaption>Surrogate data generation pipeline. A VLM extracts target-domain visual attributes from a few unlabeled images, an LLM rewrites source captions to be target-aware, and a LoRA fine-tuned diffusion model with ControlNet synthesizes labeled target-style samples.</figcaption></figure><div class="tldr"><span class="tldr-label">TL;DR</span> Which pre-trained model should you deploy on a new, unlabeled domain? We generate a labeled surrogate dataset in the target style with VLMs, LLMs and diffusion models, and rank models on it, with no target labels or proxy data.</div><ul class="highlights"><li><strong>State-of-the-art</strong> ranking correlation on DomainNet, Office-Home &amp; Office-Caltech</li><li><strong>11.1×</strong> faster than adapting every model in a 40-model zoo</li><li><strong>Zero</strong> target labels or proxy datasets required</li></ul><div class="prose">
+    <h2 id="motivation">Motivation</h2>
+
+<p>Pre-trained models are everywhere, and it is common to have a whole <strong>model zoo</strong> trained on a labeled source
+domain. When you need to deploy on a new target domain (for example, moving from real photos to sketches or
+paintings), the usual practice is to pick one model at random and adapt it. Ideally you would evaluate every
+candidate on labeled target data and pick the best, but in the target domain <strong>there are no labels</strong>. Existing
+alternatives either rely on noisy pseudo-labels or search for a labeled proxy dataset that is assumed to look like
+the target, which is rarely true in practice.</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>Instead of <em>searching</em> for a labeled proxy, we <strong>generate</strong> one. The pipeline synthesizes a labeled surrogate
+dataset that looks like the target domain while preserving the objects, and therefore the labels, of the source
+images:</p>
+
+<ol>
+  <li><strong>Target attribute extraction.</strong> A VLM (Moondream 2) describes a small number of unlabeled target images:
+style, medium, texture, lighting, perspective, and so on. These descriptions are collected into a dictionary of
+target-domain visual attributes.</li>
+  <li><strong>Target-aware captions.</strong> Source images are captioned by a VLM, and an instruction-tuned LLM
+(Llama-3.1-8B-Instruct) rewrites each caption to include sampled target attributes while keeping the source
+object intact.</li>
+  <li><strong>Labeled surrogate synthesis.</strong> Stable Diffusion XL, LoRA fine-tuned on the unlabeled target images and
+conditioned on the source image’s control maps through <strong>ControlNet</strong>, generates target-style images that keep
+the source structure, so each synthetic image inherits its source label.</li>
+</ol>
+
+<p>Every model in the zoo is then scored on this surrogate set. Because the surrogate data is <em>labeled</em>, the models
+can be ranked not only by accuracy but also by label-dependent transferability metrics (H-Score, LEEP, LogME, NCE,
+PACTran, LFC), which purely unsupervised ranking methods cannot use.</p>
+
+<h2 id="results">Results</h2>
+
+<ul>
+  <li><strong>Ranking quality.</strong> Across source-target pairs on DomainNet, Office-Home and Office-Caltech, our rankings agree
+most closely with the ground-truth rankings (Kendall’s τ and Spearman’s ρ). On DomainNet we obtain the best
+result in 10 to 12 of 12 test cases per domain pair, often outperforming methods that <em>do</em> use labeled target or
+proxy data.</li>
+  <li><strong>Accuracy-based ranking.</strong> We consistently beat unsupervised accuracy estimators (ATC, SND, ALine) on every
+source-target pair.</li>
+  <li><strong>Ranking, then adaptation.</strong> Adapting the model we select yields significantly better downstream performance
+than adapting a randomly chosen model.</li>
+  <li><strong>Efficiency.</strong> For a 40-model zoo, generating the surrogates once, ranking, and adapting only the top model
+takes about 7.2 hours, versus about 80 hours to adapt every candidate: an <strong>11.1× speedup</strong>.</li>
+  <li><strong>Few target images needed.</strong> Ranking correlation stays high even when only a small percentage of unlabeled
+target images is available for attribute extraction and LoRA fine-tuning.</li>
+</ul>
+
+<h2 id="my-role">My role</h2>
+
+<p>First author. I designed the generative ranking framework, built the VLM–LLM–diffusion pipeline, ran the
+experiments, and wrote the paper. The code is available at
+<a href="https://github.com/sronast/vmr_wacv">github.com/sronast/vmr_wacv</a>.</p>
+
+  </div><section class="paper-section">
+    <h2>Abstract</h2>
+    <p class="abstract">Selecting the optimal Deep Neural Network (DNN) from a Model Zoo, pre-trained in a source environment, for adaptation in an unlabeled target environment, is a fundamental challenge in computer vision. Existing approaches typically require labeled data in the target domain or multiple proxy datasets to estimate the relative performance of the pre-trained source models. However, such assumptions are often impractical in real-world scenarios due to computational, privacy, and/or resource constraints. In this paper, we introduce a novel generative framework that synthesizes labeled surrogate data in the target environment, which serves as a reliable probe for ranking and selecting the optimal pre-trained source model in the target domain. Our ranking pipeline first extracts domain-specific visual attributes from a few unlabeled target samples using a Vision-Language Model (VLM). Next, an instruction-tuned LLM converts the source image captions into target-aware captions, preserving key source domain objects while incorporating the target domain specific visual attributes. Finally, a fine-tunable diffusion model generates labeled surrogate samples to supplement the target domain data. Our extensive empirical studies across multiple source-target domain pairs from benchmark datasets (DomainNet, Office-Home, and Office-Caltech) demonstrate consistent improvements in performance compared to competing baselines in terms of different ranking metrics. Moreover, we demonstrate that adapting the model selected by our method for downstream tasks in the target domain surpasses a randomly selected model by a significant margin. To the best of our knowledge, ours is the first framework to rank models in an unlabeled target environment via labeled surrogate synthesis, enabling ranking via label-dependent transferability metrics (which existing unsupervised ranking techniques cannot support) and without requiring annotated real or proxy data in the target domain.</p>
+  </section><section class="paper-section">
+    <h2>Citation</h2>
+    <div class="pub-panel">
+      <button class="copy-btn" data-copy="bibtex-code" title="Copy BibTeX"><i class="fa-regular fa-copy"></i> Copy</button>
+      <pre id="bibtex-code">@inproceedings{subedi2027annotation,
+  title     = {An Annotation-Free Framework for Model Ranking in Unlabeled Target Environments via Generative Surrogates},
+  author    = {Subedi, Ronast and Bashyal, Bishal and Subedi, Aliza and Chakraborty, Shayok},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+    </div>
+  </section><nav class="paper-pager" aria-label="More publications"><span></span><a href="/publications/jmir-aging-2026-sfda/" class="pager-next"><span>Older</span>Predicting Adherence to Computer-Based Cognitive Training Programs Among Older Adults Using Source-Free Domain Adaptation: Algorithm Development and Validation</a></nav>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Ronast Subedi · Florida State University</div>
+    <div class="social">
+  <a href="mailto:rs22ce@fsu.edu" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://scholar.google.com/citations?user=ky1Tq6QAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+  <a href="https://github.com/sronast" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/sronast/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="/assets/pdf/CV_Ronast.pdf" aria-label="CV (PDF)" title="CV (PDF)" target="_blank" rel="noopener"><i class="ai ai-cv"></i></a>
+</div>
+
+  </div>
+</footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

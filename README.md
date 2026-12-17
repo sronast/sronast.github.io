@@ -6,8 +6,8 @@ and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to 
 ## Updating content
 
 **With Claude Code:** run `/website-update` (or just say "add this award", "my paper got accepted", and so on).
-The project skill in `.claude/skills/website-update/` knows where everything lives, follows the site's wording
-rules, checks the result with `scripts/validate.rb`, and commits and pushes to publish.
+The skill is installed globally on my machine (`~/.claude/skills/website-update/`, not part of this repo). It knows
+where everything lives, follows the site's wording rules, checks the result, and commits and pushes to publish.
 
 **By hand:**
 
